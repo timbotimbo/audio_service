@@ -23,6 +23,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:audio_service_example/common.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -57,7 +58,7 @@ class MyApp extends StatelessWidget {
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
-
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -68,6 +69,14 @@ class MainScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            const Expanded(
+              flex: 1,
+              child: GoogleMap(
+                initialCameraPosition: CameraPosition(
+                  target: LatLng(50, 5),
+                ),
+              ),
+            ),
             // Show media item title
             StreamBuilder<MediaItem?>(
               stream: _audioHandler.mediaItem,
@@ -124,6 +133,8 @@ class MainScreen extends StatelessWidget {
                     "Processing state: ${describeEnum(processingState)}");
               },
             ),
+            // bottom safe area
+            SizedBox(height: MediaQuery.paddingOf(context).bottom)
           ],
         ),
       ),
